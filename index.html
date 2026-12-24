@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="no-js">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -78,666 +78,174 @@
   }
   </script>
 
+  <!-- Old one-page links (…/#research, …/#teaching, …/#cv) now open the new pages -->
+  <script>
+    (function () {
+      var map = { '#research': 'research.html', '#teaching': 'teaching.html', '#cv': 'cv.html' };
+      if (map[location.hash]) location.replace(map[location.hash]);
+    })();
+  </script>
+
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Lora:wght@400;500;600;700&display=swap" rel="stylesheet">
-
-  <style>
-    :root {
-      --forest: #1F4E3D;
-      --cream:  #FAF7F2;
-      --ink:    #2B2B2B;
-      --gold:   #B8924C;
-      --muted:  #6B6B6B;
-      --line:   #E5DFD3;
-    }
-    * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; scroll-padding-top: 80px; }
-    body {
-      margin: 0; padding: 0;
-      background: var(--cream); color: var(--ink);
-      font-family: 'Lora', Georgia, serif;
-      font-size: 17px; line-height: 1.7;
-    }
-
-    /* HEADER */
-    .site-header {
-      position: sticky; top: 0; width: 100%; z-index: 100;
-      background: rgba(250, 247, 242, 0.96);
-      backdrop-filter: blur(8px);
-      border-bottom: 1px solid var(--line);
-      font-family: 'Inter', system-ui, sans-serif;
-    }
-    .site-header-inner {
-      max-width: 1100px; margin: 0 auto; padding: 16px 24px;
-      display: flex; align-items: center; justify-content: space-between;
-    }
-    .site-name {
-      font-size: 20px; font-weight: 700;
-      color: var(--forest); text-decoration: none; letter-spacing: 0.2px;
-    }
-    .site-nav { list-style: none; display: flex; gap: 28px; margin: 0; padding: 0; flex-wrap: wrap; }
-    .site-nav a {
-      font-size: 15px; font-weight: 500;
-      color: var(--ink); text-decoration: none;
-      padding: 6px 2px; position: relative;
-      cursor: pointer;
-      transition: color 0.2s ease;
-    }
-    .site-nav a::after {
-      content: '';
-      position: absolute;
-      left: 2px; right: 2px; bottom: 0;
-      height: 2px;
-      background: var(--forest);
-      transform: scaleX(0);
-      transform-origin: left center;
-      transition: transform 0.25s ease;
-    }
-    .site-nav a:hover { color: var(--forest); }
-    .site-nav a:hover::after,
-    .site-nav a.active::after { transform: scaleX(1); }
-    .site-nav a.active { color: var(--forest); font-weight: 600; }
-
-    /* SECTIONS */
-    section { max-width: 1100px; margin: 0 auto; padding: 60px 24px; }
-    .section-heading {
-      font-family: 'Inter', system-ui, sans-serif;
-      font-size: 32px; font-weight: 700; color: var(--forest);
-      margin: 0 0 24px 0; padding-bottom: 8px;
-      border-bottom: 2px solid var(--forest); display: inline-block;
-    }
-
-    /* ABOUT */
-    .about-grid { display: grid; grid-template-columns: 280px 1fr; gap: 50px; align-items: start; }
-    .about-photo img {
-      width: 100%; height: auto; border-radius: 8px;
-      box-shadow: 0 6px 24px rgba(0,0,0,0.10);
-      background: #E5DFD3;
-    }
-    .photo-caption { margin-top: 18px; text-align: center; }
-    .photo-name {
-      font-family: 'Inter', sans-serif;
-      font-size: 22px; font-weight: 700;
-      color: var(--forest); letter-spacing: 0.2px;
-      line-height: 1.2;
-    }
-    .photo-title {
-      font-family: 'Inter', sans-serif;
-      font-size: 12px; font-weight: 600;
-      color: var(--muted);
-      margin-top: 6px;
-      letter-spacing: 1.2px; text-transform: uppercase;
-    }
-    .about-content p { font-size: 17px; line-height: 1.75; margin: 0 0 20px 0; }
-    .about-interests { display: flex; flex-wrap: wrap; gap: 10px; margin: 20px 0 24px 0; }
-    .chip {
-      font-family: 'Inter', sans-serif;
-      font-size: 14px; font-weight: 500; color: var(--forest);
-      background: var(--cream); padding: 8px 18px;
-      border: 1.5px solid var(--forest); border-radius: 30px;
-    }
-    .about-contact a { color: var(--forest); text-decoration: none; border-bottom: 1px solid var(--gold); }
-    .about-contact a:hover { color: var(--gold); }
-    .about-social { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 14px; }
-    .about-social a {
-      font-family: 'Inter', sans-serif;
-      font-size: 14px; font-weight: 600; color: var(--forest);
-      text-decoration: none; padding: 8px 18px;
-      border: 1.5px solid var(--forest); border-radius: 20px;
-      transition: all 0.2s ease;
-    }
-    .about-social a:hover { background: var(--forest); color: var(--cream); }
-
-    /* TABS */
-    .tab-buttons { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 26px; }
-    .tab-btn {
-      font-family: 'Inter', sans-serif;
-      font-size: 15px; font-weight: 600; padding: 12px 24px;
-      background: transparent; color: var(--forest);
-      border: 1.5px solid var(--forest); border-radius: 6px;
-      cursor: pointer; transition: all 0.2s ease;
-    }
-    .tab-btn:hover { background: var(--cream); }
-    .tab-btn.active { background: var(--forest); color: var(--cream); }
-    .tab-content { display: none; padding: 14px 0 30px 0; min-height: 240px; animation: fadeIn 0.3s ease; }
-    .tab-content.active { display: block; }
-    @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
-
-    /* RESEARCH */
-    .research-paper { margin-bottom: 34px; padding-bottom: 24px; border-bottom: 1px solid var(--line); }
-    .research-paper:last-child { border-bottom: none; padding-bottom: 0; }
-    .paper-title {
-      font-family: 'Inter', sans-serif;
-      font-size: 19px; font-weight: 700; color: var(--forest);
-      margin: 0 0 8px 0; line-height: 1.4;
-    }
-    .paper-meta { font-size: 15px; color: var(--muted); margin: 0 0 12px 0; font-style: italic; }
-    .paper-abstract { font-size: 16px; line-height: 1.7; margin: 0; }
-    .workshop-topics {
-      font-size: 14px; color: var(--muted);
-      margin: 10px 0 14px 0;
-    }
-    .workshop-topics strong {
-      font-family: 'Inter', sans-serif;
-      color: var(--forest); font-weight: 600;
-    }
-    .workshop-links {
-      display: flex; flex-wrap: wrap;
-      gap: 10px; margin-top: 8px;
-    }
-    .workshop-link {
-      font-family: 'Inter', sans-serif;
-      font-size: 13px; font-weight: 600;
-      color: var(--forest);
-      text-decoration: none;
-      padding: 8px 16px;
-      border: 1.5px solid var(--forest);
-      border-radius: 4px;
-      transition: all 0.2s ease;
-    }
-    .workshop-link:hover {
-      background: var(--forest);
-      color: var(--cream);
-    }
-    .talk-images {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 12px;
-      margin: 14px 0 16px 0;
-    }
-    .talk-images img {
-      width: 100%; height: auto;
-      border-radius: 6px;
-      box-shadow: 0 4px 12px rgba(0,0,0,0.08);
-      display: block;
-    }
-    /* one landscape (4:3) and one portrait (3:4) photo: 16fr 9fr keeps them the same height */
-    .award-images { grid-template-columns: 16fr 9fr; }
-    @media (max-width: 640px) {
-      .talk-images { grid-template-columns: 1fr; }
-    }
-    .placeholder {
-      font-style: italic; color: var(--muted);
-      font-size: 18px; text-align: center;
-      padding: 50px 20px; letter-spacing: 0.5px;
-    }
-    .teaching-period {
-      font-size: 15px; color: var(--muted);
-      font-style: italic; margin: 0 0 18px 0;
-    }
-    .teaching-courses-list {
-      list-style: none; padding: 0; margin: 0 0 20px 0;
-    }
-    .teaching-courses-list li {
-      font-size: 16px; line-height: 1.65;
-      padding: 14px 0;
-      border-bottom: 1px solid var(--line);
-    }
-    .teaching-courses-list li:last-child { border-bottom: none; }
-    .teaching-courses-list li strong {
-      font-family: 'Inter', sans-serif;
-      color: var(--forest); font-weight: 700;
-      margin-right: 4px;
-    }
-    .teaching-skills {
-      font-size: 15px; color: var(--muted);
-      margin: 18px 0 0 0; padding-top: 16px;
-      border-top: 1px solid var(--line);
-    }
-    .teaching-skills strong {
-      font-family: 'Inter', sans-serif;
-      color: var(--forest); font-weight: 600;
-    }
-    /* Teaching Materials: one group per course (EconS 329, …) */
-    .materials-group + .materials-group { margin-top: 30px; padding-top: 24px; border-top: 1px solid var(--line); }
-    .materials-course {
-      font-family: 'Inter', sans-serif;
-      font-size: 19px; font-weight: 700; color: var(--forest);
-      margin: 0 0 4px 0; line-height: 1.4;
-    }
-    .materials-course-meta { font-size: 15px; color: var(--muted); font-style: italic; margin: 0 0 6px 0; }
-    .teaching-courses-list a { color: var(--forest); text-decoration: none; border-bottom: 1px solid var(--gold); }
-    .teaching-courses-list a:hover { color: var(--gold); }
-
-    /* TEACHING */
-    .teaching-intro { font-size: 17px; line-height: 1.75; margin: 0 0 28px 0; max-width: 720px; }
-    .teaching-courses { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; }
-    .course-card {
-      background: #FFFFFF;
-      border: 1px solid var(--line); border-left: 4px solid var(--forest);
-      border-radius: 8px; padding: 22px 24px;
-      transition: transform 0.2s ease, box-shadow 0.2s ease;
-    }
-    .course-card:hover { transform: translateY(-2px); box-shadow: 0 6px 16px rgba(0,0,0,0.06); }
-    .course-code {
-      font-family: 'Inter', sans-serif;
-      font-size: 13px; font-weight: 700; color: var(--gold);
-      letter-spacing: 1px; margin-bottom: 6px; text-transform: uppercase;
-    }
-    .course-title {
-      font-family: 'Inter', sans-serif;
-      font-size: 17px; font-weight: 700; color: var(--forest);
-      margin-bottom: 8px; line-height: 1.3;
-    }
-    .course-term { font-size: 14px; color: var(--muted); font-style: italic; }
-
-    /* CV */
-    .cv-entry { margin-bottom: 22px; padding-bottom: 18px; border-bottom: 1px solid var(--line); }
-    .cv-entry:last-of-type { border-bottom: none; padding-bottom: 0; }
-    .cv-entry-title {
-      font-family: 'Inter', sans-serif;
-      font-size: 17px; font-weight: 700; color: var(--forest); margin-bottom: 4px;
-    }
-    .cv-entry-org { font-size: 15px; color: var(--ink); margin-bottom: 4px; }
-    .cv-entry-date { font-size: 14px; color: var(--muted); font-style: italic; margin-bottom: 6px; }
-    .cv-entry-desc { font-size: 15px; line-height: 1.65; }
-    .cv-skills-group { margin-bottom: 22px; }
-    .cv-skills-label {
-      font-family: 'Inter', sans-serif;
-      font-size: 15px; font-weight: 700; color: var(--forest); margin-bottom: 6px;
-    }
-    .cv-skills-list { font-size: 16px; }
-    .cv-download { text-align: center; margin-top: 28px; }
-    .cv-download-link {
-      font-family: 'Inter', sans-serif;
-      font-size: 15px; font-weight: 600;
-      color: var(--cream); background: var(--forest);
-      padding: 12px 28px; border-radius: 6px;
-      text-decoration: none; display: inline-block;
-      transition: all 0.2s ease;
-    }
-    .cv-download-link:hover { background: var(--gold); }
-
-    /* CONTACT */
-    .contact-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 28px; margin-bottom: 30px; }
-    .contact-item {
-      background: #FFFFFF;
-      border: 1px solid var(--line); border-radius: 8px;
-      padding: 22px 24px;
-    }
-    .contact-label {
-      font-family: 'Inter', sans-serif;
-      font-size: 13px; font-weight: 700; color: var(--gold);
-      letter-spacing: 1px; text-transform: uppercase; margin-bottom: 10px;
-    }
-    .contact-sublabel { margin-top: 18px; }
-    .contact-item a {
-      color: var(--forest); text-decoration: none; font-weight: 500;
-      border-bottom: 1px solid transparent; transition: border-color 0.2s ease;
-    }
-    .contact-item a:hover { border-bottom-color: var(--gold); }
-    .contact-text { font-size: 15px; line-height: 1.7; }
-    .contact-social-links { display: flex; flex-wrap: wrap; gap: 12px 16px; font-size: 15px; }
-
-    /* FOOTER */
-    .site-footer {
-      max-width: 1100px; margin: 0 auto;
-      padding: 24px; border-top: 1px solid var(--line);
-      text-align: center; font-size: 13px; color: var(--muted);
-    }
-
-    /* RESPONSIVE */
-    @media (max-width: 768px) {
-      .about-grid { grid-template-columns: 1fr; gap: 28px; }
-      .about-photo { max-width: 260px; margin: 0 auto; }
-      .section-heading { font-size: 26px; }
-      .site-nav { gap: 16px; }
-      .site-nav a { font-size: 13px; }
-      section { padding: 40px 20px; }
-    }
-  </style>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/site.css">
 </head>
-<body>
+<body class="page-home">
+<a class="skip-link" href="#main">Skip to content</a>
 
-<nav class="site-header">
-  <div class="site-header-inner">
-    <a href="#about" class="site-name">Uday Nath</a>
-    <ul class="site-nav">
-      <li><a href="#about">About</a></li>
-      <li><a href="#research">Research</a></li>
-      <li><a href="#teaching">Teaching</a></li>
-      <li><a href="#cv">CV</a></li>
-      <li><a href="#contact">Contact</a></li>
-    </ul>
-  </div>
-</nav>
-
-<section id="about">
-  <div class="about-grid">
-    <div class="about-photo">
-      <img src="headshot.jpg" alt="Uday Nath, PhD Student in Economics at Washington State University" />
-      <div class="photo-caption">
-        <div class="photo-name">Uday Nath</div>
-        <div class="photo-title">PhD Student &middot; Economics</div>
-      </div>
-    </div>
-    <div class="about-content">
-      <h2 class="section-heading">About</h2>
-      <p>
-        I am a fourth-year PhD student in Economics at Washington State University.
-        My research interests lie at the intersection of econometrics, international
-        trade, and environmental economics. I am currently a Graduate Assistant in
-        the School of Economic Sciences, where I serve in both teaching and research
-        roles.
-      </p>
-      <div class="about-interests">
-        <span class="chip">Econometrics</span>
-        <span class="chip">Environmental Economics</span>
-        <span class="chip">International Trade</span>
-        <span class="chip">Causal Inference</span>
-      </div>
-      <p class="about-contact">
-        <strong>Contact:</strong>
-        <a href="mailto:uday.nath@wsu.edu">uday.nath@wsu.edu</a>
-      </p>
-      <div class="about-social">
-        <a href="https://www.linkedin.com/in/uday-nath" target="_blank" rel="noopener">LinkedIn</a>
-        <a href="https://github.com/UDAYNATH15" target="_blank" rel="noopener">GitHub</a>
-        <a href="https://orcid.org/0009-0001-1677-9464" target="_blank" rel="noopener">ORCID</a>
-        <a href="https://ses.wsu.edu/phd-students/" target="_blank" rel="noopener">WSU Profile</a>
-        <a href="https://www.kaggle.com/udaynath15" target="_blank" rel="noopener">Kaggle</a>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section id="research">
-  <h2 class="section-heading">Research</h2>
-  <div class="tab-buttons">
-    <button class="tab-btn active" data-target="research-wip">Works in Progress</button>
-    <button class="tab-btn" data-target="research-working">Working Papers</button>
-    <button class="tab-btn" data-target="research-pubs">Publications</button>
-    <button class="tab-btn" data-target="research-talks">Talks &amp; Workshops</button>
-  </div>
-
-  <div class="tab-content active" data-panel="research-wip">
-    <div class="research-paper">
-      <h3 class="paper-title">The Changing Landscape of Plastic Waste Trade and Its Impact on the Environment and Waste Management</h3>
-      <p class="paper-meta"><strong>With:</strong> Thomas L. Marsh</p>
-      <p class="paper-abstract">Abstract / Focus: Uses the staggered-adoption synthetic difference-in-differences estimator with satellite-derived PM<sub>2.5</sub> measurements at waste-site locations to estimate how China's 2018 National Sword policy and the resulting cascading trade reallocation affected air pollution &mdash; decomposing direct reductions in restricting countries from displacement effects in recipient countries with inadequate waste-management capacity.</p>
-    </div>
-
-    <div class="research-paper">
-      <h3 class="paper-title">Tariffs and Trade Deals</h3>
-      <p class="paper-meta"><strong>With:</strong> Shobod Deba Nath (University of Louisiana at Monroe)</p>
-      <p class="paper-abstract">Selected for presentation at the International Agricultural Trade Research Consortium (IATRC) 2026 Annual Meeting, Orlando, FL, December 13&ndash;15, 2026, with an IATRC Ph.D. Student Travel Award.</p>
-    </div>
-
-    <div class="research-paper">
-      <h3 class="paper-title">Spillover Effects of Trade Policies in the Agri-Food Global Value Chain</h3>
-      <p class="paper-meta"><strong>With:</strong> Jeff Luckstead</p>
-      <p class="paper-abstract">Abstract / Focus: Uses a GVC-augmented structural gravity model on bilateral value-added data for 190 countries (2000&ndash;2017) to identify how the depth of a conduit country's trade-agreement network &mdash; not bilateral agreement depth &mdash; drives upstream value-added integration in agri-food supply chains, with distinct mechanisms for tariffs vs. deep agreements and sectoral heterogeneity between agriculture and food processing.</p>
-    </div>
-
-    <div class="research-paper">
-      <h3 class="paper-title">Social Costs of Microplastics in Agricultural Production</h3>
-      <p class="paper-meta"><strong>Advisor:</strong> Thomas L. Marsh</p>
-      <p class="paper-abstract">Abstract / Focus: Uses a dynamic optimization model with an embedded damage function to estimate the long-run social costs of microplastic accumulation from agricultural plastic mulch &mdash; quantifying strawberry yield losses (&asymp;21.6%), quality degradation (&asymp;19.5%), and human-health risks from microplastic uptake into produce.</p>
-    </div>
-  </div>
-
-  <div class="tab-content" data-panel="research-working">
-    <p class="placeholder">Coming Soon</p>
-  </div>
-
-  <div class="tab-content" data-panel="research-pubs">
-    <p class="placeholder">Coming Soon</p>
-  </div>
-
-  <div class="tab-content" data-panel="research-talks">
-    <div class="research-paper">
-      <h3 class="paper-title">Tariffs and Trade Deals</h3>
-      <p class="paper-meta"><strong>Accepted for presentation:</strong> International Agricultural Trade Research Consortium (IATRC) 2026 Annual Meeting, Orlando, FL &middot; December 13&ndash;15, 2026</p>
-      <p class="paper-abstract">With Shobod Deba Nath (University of Louisiana at Monroe). Supported by an IATRC Ph.D. Student Travel Award.</p>
-    </div>
-
-    <div class="research-paper">
-      <h3 class="paper-title">Plastic waste trade policies and air pollution (with Thomas L. Marsh)</h3>
-      <p class="paper-meta"><strong>Accepted for presentation:</strong> AAEA South Asia Section Graduate Student Symposium &middot; October 23, 2026</p>
-    </div>
-
-    <div class="research-paper">
-      <h3 class="paper-title">The Changing Landscape of Plastic Waste Trade and Its Impact on the Environment and Waste Management</h3>
-      <p class="paper-meta"><strong>Talk:</strong> School of Economic Sciences, Washington State University &middot; April 2026</p>
-      <p class="paper-abstract">Presented research on global plastic waste trade and environmental spillovers to first-year PhD and Master's students at WSU's School of Economic Sciences.</p>
-      <div class="talk-images">
-        <img src="talk_wsu_phd_seminar_2026_1.jpg" alt="Uday Nath presenting research on plastic waste trade at WSU SES, April 2026" />
-        <img src="talk_wsu_phd_seminar_2026_2.jpg" alt="Uday Nath presenting research on plastic waste trade at WSU SES, April 2026" />
-      </div>
-      <p class="workshop-topics"><strong>Slides:</strong> Available on request</p>
-    </div>
-
-    <div class="research-paper">
-      <h3 class="paper-title">International Workshop on Survey Design and Experimental Methods in Applied and Agricultural Economics</h3>
-      <p class="paper-meta"><strong>Host:</strong> Department of Agricultural, Food, and Resource Economics, Michigan State University &middot; May 2025</p>
-      <p class="paper-abstract">Participant in the International Workshop on Survey Design and Experimental Methods in Applied and Agricultural Economics, organized by the Department of Agricultural, Food, and Resource Economics, Michigan State University.</p>
-      <p class="workshop-topics"><strong>Topics:</strong> Survey Design &middot; Discrete Choice Experiment &middot; NGENE &middot; NLOGIT</p>
-      <div class="workshop-links">
-        <a href="https://www.canr.msu.edu/afre/centers_services/Experimental-Economics-Workshop/index" target="_blank" rel="noopener" class="workshop-link">Workshop Page &nearr;</a>
-        <a href="MSU_Survey_Design_Certificate_May2025.pdf" target="_blank" rel="noopener" class="workshop-link">View Certificate (PDF)</a>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section id="teaching">
-  <h2 class="section-heading">Teaching</h2>
-  <div class="tab-buttons">
-    <button class="tab-btn active" data-target="teaching-instructor">Instructor</button>
-    <button class="tab-btn" data-target="teaching-ta">Teaching Assistant</button>
-    <button class="tab-btn" data-target="teaching-materials">Teaching Materials</button>
-  </div>
-
-  <div class="tab-content active" data-panel="teaching-instructor">
-    <ul class="teaching-courses-list">
-      <li><strong>EconS 329:</strong> The Economics of Gaming (Fall 2026) &mdash; WSU Global Campus.</li>
-      <li><strong>EconS 102:</strong> Fundamentals of Macroeconomics (Summer 2026) &mdash; WSU Global Campus.</li>
-      <li><strong>EconS 101:</strong> Fundamentals of Microeconomics (Fall 2025) &mdash; WSU Global Campus.</li>
-      <li><strong>EconS 404:</strong> Economics for Managers (Summer 2025) &mdash; WSU Global Campus.</li>
-    </ul>
-    <p class="teaching-skills"><strong>Focus areas:</strong> Econometrics &middot; Microeconomics &middot; Macroeconomics</p>
-  </div>
-
-  <div class="tab-content" data-panel="teaching-ta">
-    <ul class="teaching-courses-list">
-      <li><strong>EconS 101:</strong> Fundamentals of Microeconomics (Spring 2026)</li>
-      <li><strong>EconS 102:</strong> Fundamentals of Macroeconomics (Spring 2025)</li>
-      <li><strong>EconS 311:</strong> Introductory Econometrics (Fall 2024)</li>
-      <li><strong>EconS 102:</strong> Fundamentals of Macroeconomics (Spring 2024)</li>
-      <li><strong>EconS 327:</strong> International Trade and Finance (Fall 2023)</li>
-    </ul>
-  </div>
-
-  <div class="tab-content" data-panel="teaching-materials">
-    <div class="materials-group">
-      <h3 class="materials-course">EconS 329</h3>
-      <p class="materials-course-meta">The Economics of Gaming &middot; Fall 2026 &middot; WSU Global Campus</p>
-      <ul class="teaching-courses-list">
-        <li><strong><a href="/econs329-toolkit/">Game Studio Toolkit</a>:</strong> an interactive economics companion for the course &mdash; students size up how crowded their market is, stress-test the budget, break-even point, and 3-year NPV of their game pitch, and self-check against the course rubric. Built by Uday for EconS 329, one feature per week across the semester; the <a href="https://github.com/UDAYNATH15/udaynath15.github.io/commits/main">commit history</a> documents the build.</li>
+<header class="site-header">
+  <div class="header-inner">
+    <a href="index.html" class="brand"><span class="brand-mark" aria-hidden="true">UN</span>Uday Nath</a>
+    <button class="nav-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="site-nav">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+    <nav aria-label="Main">
+      <ul class="nav-links" id="site-nav">
+        <li><a href="index.html" aria-current="page">About</a></li>
+        <li><a href="research.html">Research</a></li>
+        <li><a href="teaching.html">Teaching</a></li>
+        <li><a href="cv.html">CV</a></li>
+        <li><a href="index.html#contact">Contact</a></li>
       </ul>
-    </div>
+    </nav>
   </div>
-</section>
+</header>
 
-<section id="cv">
-  <h2 class="section-heading">CV</h2>
-  <div class="tab-buttons">
-    <button class="tab-btn active" data-target="cv-edu">Education</button>
-    <button class="tab-btn" data-target="cv-honors">Honors & Fellowships</button>
-    <button class="tab-btn" data-target="cv-skills">Skills</button>
-    <button class="tab-btn" data-target="cv-exp">Research Experience</button>
-  </div>
+<main id="main">
 
-  <div class="tab-content active" data-panel="cv-edu">
-    <div class="cv-entry">
-      <div class="cv-entry-title">PhD in Economics</div>
-      <div class="cv-entry-org">Washington State University</div>
-      <div class="cv-entry-date">2023 – 2028 (Expected)</div>
+  <!-- ===== About (hero) ===== -->
+  <section class="hero" id="about" aria-labelledby="about-title">
+    <div class="hero-bg" aria-hidden="true">
+      <span class="blob blob-1"></span><span class="blob blob-2"></span>
+      <span class="blob blob-3"></span><span class="blob blob-4"></span>
     </div>
-    <div class="cv-entry">
-      <div class="cv-entry-title">MSS in Economics</div>
-      <div class="cv-entry-org">University of Dhaka</div>
-      <div class="cv-entry-date">2022 – 2023</div>
-    </div>
-    <div class="cv-entry">
-      <div class="cv-entry-title">BSS in Economics</div>
-      <div class="cv-entry-org">University of Dhaka</div>
-      <div class="cv-entry-date">2017 – 2021</div>
-    </div>
-  </div>
+    <div class="container hero-grid">
+      <div class="hero-photo reveal">
+        <div class="photo-ring">
+          <img src="headshot.jpg" alt="Uday Nath, PhD Student in Economics at Washington State University" width="533" height="800">
+          <div class="photo-badge"><span class="dot" aria-hidden="true"></span>WSU · Pullman, WA</div>
+        </div>
+      </div>
 
-  <div class="tab-content" data-panel="cv-honors">
-    <div class="cv-entry">
-      <div class="cv-entry-title">Excellence in Research Award</div>
-      <div class="cv-entry-org">School of Economic Sciences, Washington State University</div>
-      <div class="cv-entry-date">2026</div>
-      <div class="talk-images award-images">
-        <img src="award_ses_excellence_2026_1.jpg" alt="Uday Nath receiving the SES Excellence in Research Award at the School of Economic Sciences coffee hour, November 2026" />
-        <img src="award_ses_excellence_2026_2.jpg" alt="Uday Nath holding the Excellence in Research Award certificate, School of Economic Sciences, Washington State University, 2026" />
+      <div class="hero-text reveal">
+        <p class="eyebrow">PhD Student · Economics</p>
+        <h1 id="about-title">Hi, I'm <span class="grad">Uday Nath</span></h1>
+        <p class="hero-role">School of Economic Sciences · Washington State University</p>
+        <p class="hero-bio">
+          I am a fourth-year PhD student in Economics at Washington State University.
+          My research interests lie at the intersection of econometrics, international
+          trade, and environmental economics. I am currently a Graduate Assistant in
+          the School of Economic Sciences, where I serve in both teaching and research
+          roles.
+        </p>
+        <ul class="chips" aria-label="Research interests">
+          <li class="chip chip-indigo">Econometrics</li>
+          <li class="chip chip-teal">Environmental Economics</li>
+          <li class="chip chip-coral">International Trade</li>
+          <li class="chip chip-violet">Causal Inference</li>
+        </ul>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="research.html">Explore my research <span aria-hidden="true">→</span></a>
+          <a class="btn btn-ghost" href="mailto:uday.nath@wsu.edu">uday.nath@wsu.edu</a>
+        </div>
+        <div class="social" aria-label="Profiles">
+          <a href="https://www.linkedin.com/in/uday-nath" target="_blank" rel="noopener">LinkedIn</a>
+          <a href="https://github.com/UDAYNATH15" target="_blank" rel="noopener">GitHub</a>
+          <a href="https://orcid.org/0009-0001-1677-9464" target="_blank" rel="noopener">ORCID</a>
+          <a href="https://ses.wsu.edu/phd-students/" target="_blank" rel="noopener">WSU Profile</a>
+          <a href="https://www.kaggle.com/udaynath15" target="_blank" rel="noopener">Kaggle</a>
+        </div>
       </div>
     </div>
-    <div class="cv-entry">
-      <div class="cv-entry-title">IATRC Ph.D. Student Travel Award</div>
-      <div class="cv-entry-org">International Agricultural Trade Research Consortium</div>
-      <div class="cv-entry-date">2026</div>
-    </div>
-    <div class="cv-entry">
-      <div class="cv-entry-title">James C. Nelson Fellowship in Transportation Economics</div>
-      <div class="cv-entry-org">Washington State University</div>
-      <div class="cv-entry-date">2024</div>
-    </div>
-    <div class="cv-entry">
-      <div class="cv-entry-title">Bachelor of Social Sciences (Hons) Scholarship</div>
-      <div class="cv-entry-org">University of Dhaka</div>
-      <div class="cv-entry-date">2020</div>
-    </div>
-    <div class="cv-entry">
-      <div class="cv-entry-title">Governor Scholarship</div>
-      <div class="cv-entry-org">University of Dhaka</div>
-      <div class="cv-entry-date">2018 – 2021</div>
-    </div>
-    <div class="cv-entry">
-      <div class="cv-entry-title">Board Scholarship</div>
-      <div class="cv-entry-org">Education Board of Bangladesh</div>
-      <div class="cv-entry-date">HSC 2016 &middot; SSC 2014</div>
-    </div>
-  </div>
+  </section>
 
-  <div class="tab-content" data-panel="cv-skills">
-    <div class="cv-skills-group">
-      <div class="cv-skills-label">Software</div>
-      <div class="cv-skills-list">Python · R · Stata · LaTeX</div>
-    </div>
-    <div class="cv-skills-group">
-      <div class="cv-skills-label">Languages</div>
-      <div class="cv-skills-list">Bengali (Native) · English (Fluent)</div>
-    </div>
-  </div>
-
-  <div class="tab-content" data-panel="cv-exp">
-    <div class="cv-entry">
-      <div class="cv-entry-title">Research Assistant</div>
-      <div class="cv-entry-org">Washington State University · PI: Dr. Thomas L. Marsh</div>
-      <div class="cv-entry-date">July 2024 – August 2024</div>
-      <div class="cv-entry-desc">Economic modeling and data analysis.</div>
-    </div>
-    <div class="cv-entry">
-      <div class="cv-entry-title">Research Associate</div>
-      <div class="cv-entry-org">Ecorys, Dhaka, Bangladesh</div>
-      <div class="cv-entry-date">March 2023 – April 2023</div>
-      <div class="cv-entry-desc">ADB CARES Programme; developed CBTSP tools; facilitated government policy workshops.</div>
-    </div>
-    <div class="cv-entry">
-      <div class="cv-entry-title">Enumerator</div>
-      <div class="cv-entry-org">Ecorys, Dhaka, Bangladesh</div>
-      <div class="cv-entry-date">February 2023 – March 2023</div>
-      <div class="cv-entry-desc">Led field data collection and verification for social research.</div>
-    </div>
-    <div class="cv-entry">
-      <div class="cv-entry-title">Research Assistant</div>
-      <div class="cv-entry-org">University of Dhaka</div>
-      <div class="cv-entry-date">August 2022 – March 2023</div>
-      <div class="cv-entry-desc">UGC-funded project on social sustainability in the readymade garment industry during COVID-19.</div>
-    </div>
-  </div>
-
-  <p class="cv-download">
-    <a href="Uday_Nath_CV.pdf" target="_blank" rel="noopener" class="cv-download-link" download>
-      ↓ Download Full CV
-    </a>
-  </p>
-</section>
-
-<section id="contact">
-  <h2 class="section-heading">Contact</h2>
-  <div class="contact-grid">
-    <div class="contact-item">
-      <div class="contact-label">Email</div>
-      <a href="mailto:uday.nath@wsu.edu">uday.nath@wsu.edu</a>
-      <div class="contact-label contact-sublabel">Phone</div>
-      <a href="tel:+15095925580">+1 (509) 592-5580</a>
-    </div>
-    <div class="contact-item">
-      <div class="contact-label">Office</div>
-      <div class="contact-text">
-        Hulbert Hall 203J<br>
-        School of Economic Sciences<br>
-        Washington State University<br>
-        Pullman, WA 99164
+  <!-- ===== Explore the other pages ===== -->
+  <section class="section" aria-labelledby="explore-title">
+    <div class="container">
+      <h2 class="section-title reveal" id="explore-title">Explore</h2>
+      <p class="section-sub reveal">More about my work, my teaching, and my background.</p>
+      <div class="explore-grid">
+        <a class="explore-card teal reveal" href="research.html">
+          <span class="explore-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 5-6"/></svg>
+          </span>
+          <h3>Research</h3>
+          <p>Works in progress, working papers, publications, and talks &amp; workshops in trade and environmental economics.</p>
+          <span class="explore-more">View research <span aria-hidden="true">→</span></span>
+        </a>
+        <a class="explore-card coral reveal" href="teaching.html">
+          <span class="explore-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 8l10-5 10 5-10 5L2 8z"/><path d="M6 10.5V16c0 1.5 3 3 6 3s6-1.5 6-3v-5.5"/></svg>
+          </span>
+          <h3>Teaching</h3>
+          <p>Courses I teach as an instructor, courses I support as a teaching assistant, and teaching materials.</p>
+          <span class="explore-more">View teaching <span aria-hidden="true">→</span></span>
+        </a>
+        <a class="explore-card violet reveal" href="cv.html">
+          <span class="explore-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h5"/></svg>
+          </span>
+          <h3>CV</h3>
+          <p>Education, honors &amp; fellowships, skills, and research experience, plus my full CV to download.</p>
+          <span class="explore-more">View CV <span aria-hidden="true">→</span></span>
+        </a>
       </div>
     </div>
-    <div class="contact-item">
-      <div class="contact-label">Find me online</div>
-      <div class="contact-social-links">
-        <a href="https://www.linkedin.com/in/uday-nath" target="_blank" rel="noopener">LinkedIn</a>
-        <a href="https://github.com/UDAYNATH15" target="_blank" rel="noopener">GitHub</a>
-        <a href="https://orcid.org/0009-0001-1677-9464" target="_blank" rel="noopener">ORCID</a>
-        <a href="https://ses.wsu.edu/phd-students/" target="_blank" rel="noopener">WSU Profile</a>
-        <a href="https://www.instagram.com/uday.nath.583/" target="_blank" rel="noopener">Instagram</a>
+  </section>
+
+  <!-- ===== Contact ===== -->
+  <section class="section" id="contact" aria-labelledby="contact-title">
+    <div class="container">
+      <div class="contact-wrap reveal">
+        <h2 class="section-title" id="contact-title">Get in touch</h2>
+        <p class="section-sub">I am happy to talk about research, teaching, or collaboration.</p>
+        <div class="contact-grid">
+          <div class="contact-card c1">
+            <div class="contact-label"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></span>Email</div>
+            <a href="mailto:uday.nath@wsu.edu">uday.nath@wsu.edu</a>
+            <div class="contact-label contact-sub"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg></span>Phone</div>
+            <a href="tel:+15095925580">+1 (509) 592-5580</a>
+          </div>
+          <div class="contact-card c2">
+            <div class="contact-label"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></span>Office</div>
+            <div class="contact-text">
+              Hulbert Hall 203J<br>
+              School of Economic Sciences<br>
+              Washington State University<br>
+              Pullman, WA 99164
+            </div>
+          </div>
+          <div class="contact-card c3">
+            <div class="contact-label"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg></span>Find me online</div>
+            <div class="contact-links">
+              <a href="https://www.linkedin.com/in/uday-nath" target="_blank" rel="noopener">LinkedIn</a>
+              <a href="https://github.com/UDAYNATH15" target="_blank" rel="noopener">GitHub</a>
+              <a href="https://orcid.org/0009-0001-1677-9464" target="_blank" rel="noopener">ORCID</a>
+              <a href="https://ses.wsu.edu/phd-students/" target="_blank" rel="noopener">WSU Profile</a>
+              <a href="https://www.instagram.com/uday.nath.583/" target="_blank" rel="noopener">Instagram</a>
+            </div>
+          </div>
+        </div>
       </div>
     </div>
-  </div>
-</section>
+  </section>
+
+</main>
 
 <footer class="site-footer">
-  © 2026 Uday Nath · Built with care in Pullman, WA
+  <div class="footer-inner">
+    <span>© <span data-year>2026</span> Uday Nath · Built with care in Pullman, WA</span>
+    <nav class="footer-links" aria-label="Footer">
+      <a href="index.html">About</a>
+      <a href="research.html">Research</a>
+      <a href="teaching.html">Teaching</a>
+      <a href="cv.html">CV</a>
+      <a href="index.html#contact">Contact</a>
+    </nav>
+  </div>
 </footer>
 
-<script>
-(function() {
-  // ---- Tab switching (Research + CV) ----
-  document.querySelectorAll('.tab-btn').forEach(btn => {
-    btn.addEventListener('click', () => {
-      const container = btn.closest('section');
-      container.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
-      container.querySelectorAll('.tab-content').forEach(p => p.classList.remove('active'));
-      btn.classList.add('active');
-      container.querySelector('[data-panel="' + btn.dataset.target + '"]').classList.add('active');
-    });
-  });
-
-  // ---- Active-section highlight (scroll-spy) ----
-  const navLinks = document.querySelectorAll('.site-nav a');
-  const sections = Array.from(document.querySelectorAll('section[id]'));
-
-  function updateActiveNav() {
-    const scrollPos = window.scrollY + 120; // offset for sticky header
-    let current = sections.length ? sections[0].id : '';
-    sections.forEach(sec => {
-      if (scrollPos >= sec.offsetTop) current = sec.id;
-    });
-    navLinks.forEach(link => {
-      const isActive = link.getAttribute('href') === '#' + current;
-      link.classList.toggle('active', isActive);
-    });
-  }
-
-  window.addEventListener('scroll', updateActiveNav, { passive: true });
-  window.addEventListener('load', updateActiveNav);
-  updateActiveNav();
-})();
-</script>
-
+<script src="assets/site.js"></script>
 </body>
 </html>
