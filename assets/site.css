@@ -329,19 +329,6 @@ a:hover { color: var(--accent-600); }
   .fields li { border-left: 0; padding: 0; }
 }
 
-/* ===== Home cover with the world-map figure (v6) ===== */
-.page-home main { display: block; }
-.cover { background: var(--alt); border-bottom: 1px solid var(--line); padding: 48px 0 44px; overflow: hidden; }
-.cover-grid { display: grid; grid-template-columns: minmax(0, 480px) minmax(0, 1fr); gap: 36px; align-items: center; }
-.cover h1 { font-family: var(--serif); font-weight: 700; font-size: clamp(40px, 4.6vw, 54px); line-height: 1.05; letter-spacing: -.3px; margin: 0 0 8px; }
-.cover .fields { margin-bottom: 24px; }
-.cover-figure { margin-right: -40px; }           /* let the map breathe toward the edge; never under the text */
-.cover-figure img { display: block; width: 100%; height: auto; }
-.about { padding: 44px 0 56px; }
-.about-grid { display: grid; grid-template-columns: 170px minmax(0, 1fr); gap: 40px; align-items: start; }
-.about .intro-photo img { width: 170px; height: 212px; object-fit: cover; object-position: 50% 22%; border-radius: 8px; }
-.about .intro-bio { max-width: 720px; margin: 0; }
-
 /* Inner pages: the same figure, small and faint, to the right of the banner text */
 @media (min-width: 1000px) {
   .page-hero .container { min-height: 170px; }
@@ -352,18 +339,29 @@ a:hover { color: var(--accent-600); }
   }
 }
 
+
+/* ===== Home: LinkedIn-style cover banner + profile (v7) ===== */
+.page-home main { display: block; }
+.cover-banner { background: var(--alt); border-bottom: 1px solid var(--line); height: clamp(170px, 24vw, 360px); overflow: hidden; }
+.cover-banner img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: center; }
+.profile { padding: 0 0 56px; }
+.profile-head { display: grid; grid-template-columns: 200px minmax(0, 1fr); gap: 36px; align-items: start; }
+.profile-photo { margin-top: -96px; position: relative; z-index: 2; }
+.profile-photo img { width: 200px; height: 250px; object-fit: cover; object-position: 50% 22%;
+  border-radius: 12px; border: 5px solid #fff; background: #fff; box-shadow: 0 1px 3px rgba(27, 31, 36, .12); }
+.profile-id { padding-top: 26px; }
+.profile h1 { font-family: var(--serif); font-weight: 700; font-size: clamp(38px, 4.2vw, 50px); line-height: 1.05; letter-spacing: -.3px; margin: 0 0 6px; }
+.profile .fields { margin-bottom: 20px; }
+.profile .intro-bio { margin: 28px 0 0 236px; max-width: 760px; }
+
 @media (max-width: 900px) {
-  .cover-grid { grid-template-columns: 1fr; gap: 24px; }
-  .cover-figure { margin-right: 0; }
-  .about-grid { grid-template-columns: 1fr; gap: 20px; }
-  .about .intro-photo img { width: 150px; height: 188px; }
+  .profile-head { grid-template-columns: 1fr; gap: 0; }
+  .profile-photo { margin-top: -70px; }
+  .profile-photo img { width: 140px; height: 175px; border-width: 4px; }
+  .profile-id { padding-top: 16px; }
+  .profile .intro-bio { margin-left: 0; margin-top: 22px; }
 }
 @media (max-width: 640px) {
-  .cover { padding: 30px 0 28px; }
-  .cover h1 { font-size: 38px; }
-  .about { padding: 28px 0 40px; }
-}
-@media (min-width: 641px) {
-  .cover .fields { font-size: 16.5px; margin-left: -13px; clip-path: inset(0 0 0 13px); flex-wrap: nowrap; }
-  .cover .fields li { padding: 0 10px 0 12px; }
+  .profile { padding-bottom: 40px; }
+  .profile h1 { font-size: 36px; }
 }
