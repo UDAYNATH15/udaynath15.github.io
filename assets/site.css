@@ -453,3 +453,7 @@ a:hover { color: var(--accent-600); }
 
 /* Home: name and title in the site's deep blue (same as the figure and the active menu item) */
 .hero h1, .hero .intro-role { color: var(--accent); }
+
+/* Home: underline on hover for every clickable link, like the Contact page */
+.hero .icon-row a:hover, .hero .btn-row .btn:hover { text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 3px; }
+.hero .intro-org a:hover { text-decoration-color: var(--accent); }
