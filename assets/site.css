@@ -444,3 +444,6 @@ a:hover { color: var(--accent-600); }
     background: url("hero-sat.svg") center / contain no-repeat; opacity: .75;
   }
 }
+
+/* About text: full width of the page column (from under the photo to the right edge), justified */
+.home-bio .intro-bio { margin: 0; max-width: none; text-align: justify; -webkit-hyphens: manual; hyphens: manual; }
