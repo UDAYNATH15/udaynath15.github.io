@@ -404,13 +404,14 @@ a:hover { color: var(--accent-600); }
   content: ''; position: absolute; inset: 0; pointer-events: none; z-index: 0;
   background: url("world-strip.svg") center top / auto 100% repeat-x; opacity: .5;
 }
-.hero::before {
-  -webkit-mask-image: linear-gradient(180deg, #000 0, #000 60px, transparent 96px, transparent calc(100% - 96px), #000 calc(100% - 60px), #000 100%),
-                      linear-gradient(90deg, transparent 0, transparent calc(max(24px, 50% - 516px) + 236px), #000 calc(max(24px, 50% - 516px) + 280px), #000 100%);
-          mask-image: linear-gradient(180deg, #000 0, #000 60px, transparent 96px, transparent calc(100% - 96px), #000 calc(100% - 60px), #000 100%),
-                      linear-gradient(90deg, transparent 0, transparent calc(max(24px, 50% - 516px) + 236px), #000 calc(max(24px, 50% - 516px) + 280px), #000 100%);
-  -webkit-mask-composite: source-in;
-          mask-composite: intersect;
+.hero::before {   /* faint world map across the hero, starting where the photo map ends */
+  -webkit-mask-image: linear-gradient(90deg, transparent 0, transparent calc(max(24px, 50% - 516px) + 236px), #000 calc(max(24px, 50% - 516px) + 280px), #000 100%);
+          mask-image: linear-gradient(90deg, transparent 0, transparent calc(max(24px, 50% - 516px) + 236px), #000 calc(max(24px, 50% - 516px) + 280px), #000 100%);
+}
+/* the name/info block always sits on clean white; the faint map shows only around it */
+@media (min-width: 961px) {
+  .hero-id { background: #fff; border-radius: 18px; padding: 22px 30px; margin: -22px -30px;
+    box-shadow: 0 0 26px 22px #fff; }
 }
 .hero-inner { position: relative; z-index: 1; }
 .page-hero { padding: 72px 0 66px; }
