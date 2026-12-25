@@ -340,28 +340,111 @@ a:hover { color: var(--accent-600); }
 }
 
 
-/* ===== Home: LinkedIn-style cover banner + profile (v7) ===== */
+/* ===== Home hero (v8): world-map figure as background, photo on the left ===== */
 .page-home main { display: block; }
-.cover-banner { background: var(--alt); border-bottom: 1px solid var(--line); height: clamp(170px, 24vw, 360px); overflow: hidden; }
-.cover-banner img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: center; }
-.profile { padding: 0 0 56px; }
-.profile-head { display: grid; grid-template-columns: 200px minmax(0, 1fr); gap: 36px; align-items: start; }
-.profile-photo { margin-top: -96px; position: relative; z-index: 2; }
-.profile-photo img { width: 200px; height: 250px; object-fit: cover; object-position: 50% 22%;
-  border-radius: 12px; border: 5px solid #fff; background: #fff; box-shadow: 0 1px 3px rgba(27, 31, 36, .12); }
-.profile-id { padding-top: 26px; }
-.profile h1 { font-family: var(--serif); font-weight: 700; font-size: clamp(38px, 4.2vw, 50px); line-height: 1.05; letter-spacing: -.3px; margin: 0 0 6px; }
-.profile .fields { margin-bottom: 20px; }
-.profile .intro-bio { margin: 28px 0 0 236px; max-width: 760px; }
-
-@media (max-width: 900px) {
-  .profile-head { grid-template-columns: 1fr; gap: 0; }
-  .profile-photo { margin-top: -70px; }
-  .profile-photo img { width: 140px; height: 175px; border-width: 4px; }
-  .profile-id { padding-top: 16px; }
-  .profile .intro-bio { margin-left: 0; margin-top: 22px; }
+/* ===== Home hero: map figure as background, photo left (mockup) ===== */
+.hero {
+  position: relative;
+  border-bottom: 1px solid var(--line);
+  background-color: #FFFFFF;
+  background-image:
+    linear-gradient(90deg,
+      rgba(255,255,255,.72) 0,
+      rgba(255,255,255,.90) calc(50% - 290px),
+      rgba(255,255,255,.92) calc(50% + 230px),
+      rgba(255,255,255,0)   calc(50% + 330px)),
+    url("cover-banner.svg");
+  background-repeat: no-repeat, no-repeat;
+  background-size: 100% 100%, 1600px 440px;
+  background-position: 0 0, left calc(50% + 120px) center;
 }
+.hero-inner {
+  min-height: 440px;
+  display: grid;
+  grid-template-columns: 200px minmax(0, 500px);
+  column-gap: 44px;
+  align-items: center;
+  align-content: center;
+  padding-top: 48px; padding-bottom: 48px;
+}
+.hero-photo img {
+  width: 200px; height: 250px; object-fit: cover; object-position: 50% 22%;
+  border-radius: 10px;
+  box-shadow: 0 0 0 1px rgba(27,31,36,.08), 0 2px 8px rgba(27,31,36,.10);
+  background: #fff;
+}
+.hero h1 { font-family: var(--serif); font-weight: 700; font-size: 50px; line-height: 1.05; letter-spacing: -.3px; margin: 0 0 8px; }
+.hero .intro-role { font-size: 20px; font-weight: 600; margin: 0; }
+.hero .intro-org  { font-size: 18px; color: var(--muted); margin: 0 0 14px; }
+.hero .fields { font-size: 16.5px; margin-bottom: 22px; }
+.hero .btn-row { display: flex; gap: 12px; margin-bottom: 14px; }
+.hero .icon-row { display: flex; flex-wrap: wrap; gap: 6px 22px; }
+.hero .icon-row a { font-weight: 600; font-size: 16.5px; text-decoration: none; color: var(--ink); display: inline-flex; align-items: center; gap: 7px; }
+.hero .icon-row svg { width: 18px; height: 18px; color: var(--muted); }
+.hero .icon-row a:hover { color: var(--accent); }
+
+.home-bio { padding: 40px 0 56px; }
+.home-bio .intro-bio { margin: 0 0 0 244px; max-width: 700px; }
+
+/* 961-1100 px: map anchored to the right edge, right 250 px kept clear for satellite + inset */
+@media (max-width: 1100px) and (min-width: 961px) {
+  .hero {
+    background-image:
+      linear-gradient(270deg,
+        rgba(255,255,255,0)   0,
+        rgba(255,255,255,0)   250px,
+        rgba(255,255,255,.92) 340px,
+        rgba(255,255,255,.90) calc(100% - 220px),
+        rgba(255,255,255,.72) 100%),
+      url("cover-banner.svg");
+    background-position: 0 0, right -380px center;
+  }
+  .hero-inner { grid-template-columns: 160px minmax(0, 1fr); column-gap: 28px; padding-right: 364px; }
+  .hero-photo img { width: 160px; height: 200px; }
+  .hero .fields { font-size: 16px; }
+}
+
+/* 960 px and down (tablet + phone): the whole map as a strip on top, then photo-left row on white */
+@media (max-width: 960px) {
+  .hero {
+    background-image:
+      linear-gradient(180deg, rgba(255,255,255,0) 0, rgba(255,255,255,0) calc(27.5vw - 28px), #FFFFFF 27.5vw),
+      url("cover-banner.svg");
+    background-size: 100% 100%, 100% auto;
+    background-position: 0 0, center top;
+  }
+  .hero-inner {
+    min-height: 0;
+    grid-template-columns: 140px minmax(0, 1fr);
+    column-gap: 24px; row-gap: 20px;
+    align-items: end;
+    padding-top: calc(27.5vw + 24px); padding-bottom: 32px;
+  }
+  .hero-photo img { width: 140px; height: 175px; border-radius: 8px; box-shadow: 0 0 0 1px rgba(27,31,36,.08), 0 1px 6px rgba(27,31,36,.14); }
+  .hero-id { display: contents; }
+  .hero .id-more { grid-column: 1 / -1; }
+  .hero .intro-org { margin-bottom: 0; }
+  .home-bio { padding: 28px 0 44px; }
+  .home-bio .intro-bio { margin: 0; }
+}
+
+/* Phone: tighter strip zoomed on the satellite + inset half of the map */
 @media (max-width: 640px) {
-  .profile { padding-bottom: 40px; }
-  .profile h1 { font-size: 36px; }
+  .hero {
+    background-image:
+      linear-gradient(180deg, rgba(255,255,255,0) 0, rgba(255,255,255,0) 132px, #FFFFFF 156px),
+      url("cover-banner.svg");
+    background-size: 100% 100%, auto 156px;
+    background-position: 0 0, left -190px top 0;
+  }
+  .hero-inner { grid-template-columns: 104px minmax(0, 1fr); column-gap: 16px; row-gap: 18px; padding-top: 176px; padding-bottom: 28px; }
+  .hero-photo img { width: 104px; height: 130px; }
+  .hero h1 { font-size: 32px; margin-bottom: 4px; }
+  .hero .intro-role { font-size: 17px; line-height: 1.35; }
+  .hero .intro-org { font-size: 15.5px; line-height: 1.4; margin: 2px 0 0; }
+  .hero .fields { font-size: 16px; margin: 0 0 18px; }
+  .hero .icon-row { gap: 8px 14px; }
+  .hero .icon-row a { font-size: 16px; }
+  .home-bio { padding: 24px 0 40px; }
+  .home-bio .intro-bio { font-size: 17.5px; }
 }
