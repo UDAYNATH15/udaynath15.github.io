@@ -335,43 +335,36 @@ a:hover { color: var(--accent-600); }
   .page-hero .container > * { max-width: calc(100% - 470px); }
   .page-hero .container::after {
     content: ''; position: absolute; right: 24px; top: 50%; transform: translateY(-50%);
-    width: 420px; height: 182px; background: url("cover-figure.svg") center / contain no-repeat; opacity: .6; pointer-events: none;
+    width: 440px; height: 140px; background: url("cover-banner.svg") center / contain no-repeat; opacity: .65; pointer-events: none;
   }
 }
 
 
-/* ===== Home hero (v8): world-map figure as background, photo on the left ===== */
+/* ===== Home hero (v9): world-map illustration behind the photo and name; photo is the main element ===== */
 .page-home main { display: block; }
-/* ===== Home hero: map figure as background, photo left (mockup) ===== */
 .hero {
-  position: relative;
-  border-bottom: 1px solid var(--line);
-  background-color: #FFFFFF;
+  position: relative; border-bottom: 1px solid var(--line); background-color: #fff;
   background-image:
     linear-gradient(90deg,
-      rgba(255,255,255,.72) 0,
-      rgba(255,255,255,.90) calc(50% - 290px),
-      rgba(255,255,255,.92) calc(50% + 230px),
-      rgba(255,255,255,0)   calc(50% + 330px)),
+      rgba(255,255,255,.40) 0,
+      rgba(255,255,255,.40) calc(50% - 300px),
+      rgba(255,255,255,.80) calc(50% - 250px),
+      rgba(255,255,255,.80) calc(50% + 230px),
+      rgba(255,255,255,.12) calc(50% + 380px),
+      rgba(255,255,255,.12) 100%),
     url("cover-banner.svg");
   background-repeat: no-repeat, no-repeat;
-  background-size: 100% 100%, 1600px 440px;
-  background-position: 0 0, left calc(50% + 120px) center;
+  background-size: 100% 100%, cover;
+  background-position: 0 0, center center;
 }
 .hero-inner {
-  min-height: 440px;
-  display: grid;
-  grid-template-columns: 200px minmax(0, 500px);
-  column-gap: 44px;
-  align-items: center;
-  align-content: center;
-  padding-top: 48px; padding-bottom: 48px;
+  min-height: 460px; display: grid; grid-template-columns: 220px minmax(0, 500px); column-gap: 44px;
+  align-items: center; align-content: center; padding-top: 48px; padding-bottom: 48px;
 }
 .hero-photo img {
-  width: 200px; height: 250px; object-fit: cover; object-position: 50% 22%;
-  border-radius: 10px;
-  box-shadow: 0 0 0 1px rgba(27,31,36,.08), 0 2px 8px rgba(27,31,36,.10);
-  background: #fff;
+  width: 220px; height: 275px; object-fit: cover; object-position: 50% 22%;
+  border-radius: 12px; border: 6px solid #fff; background: #fff;
+  box-shadow: 0 10px 30px rgba(27, 31, 36, .22), 0 2px 6px rgba(27, 31, 36, .12);
 }
 .hero h1 { font-family: var(--serif); font-weight: 700; font-size: 50px; line-height: 1.05; letter-spacing: -.3px; margin: 0 0 8px; }
 .hero .intro-role { font-size: 20px; font-weight: 600; margin: 0; }
@@ -382,63 +375,32 @@ a:hover { color: var(--accent-600); }
 .hero .icon-row a { font-weight: 600; font-size: 16.5px; text-decoration: none; color: var(--ink); display: inline-flex; align-items: center; gap: 7px; }
 .hero .icon-row svg { width: 18px; height: 18px; color: var(--muted); }
 .hero .icon-row a:hover { color: var(--accent); }
-
 .home-bio { padding: 40px 0 56px; }
-.home-bio .intro-bio { margin: 0 0 0 244px; max-width: 700px; }
+.home-bio .intro-bio { margin: 0 0 0 264px; max-width: 700px; }
 
-/* 961-1100 px: map anchored to the right edge, right 250 px kept clear for satellite + inset */
 @media (max-width: 1100px) and (min-width: 961px) {
-  .hero {
-    background-image:
-      linear-gradient(270deg,
-        rgba(255,255,255,0)   0,
-        rgba(255,255,255,0)   250px,
-        rgba(255,255,255,.92) 340px,
-        rgba(255,255,255,.90) calc(100% - 220px),
-        rgba(255,255,255,.72) 100%),
-      url("cover-banner.svg");
-    background-position: 0 0, right -380px center;
-  }
-  .hero-inner { grid-template-columns: 160px minmax(0, 1fr); column-gap: 28px; padding-right: 364px; }
-  .hero-photo img { width: 160px; height: 200px; }
-  .hero .fields { font-size: 16px; }
+  .hero-inner { grid-template-columns: 180px minmax(0, 1fr); column-gap: 32px; padding-right: 300px; }
+  .hero-photo img { width: 180px; height: 225px; }
+  .hero { background-image:
+    linear-gradient(90deg, rgba(255,255,255,.40) 0, rgba(255,255,255,.80) 230px, rgba(255,255,255,.80) calc(100% - 340px), rgba(255,255,255,.12) calc(100% - 220px)),
+    url("cover-banner.svg"); }
+  .home-bio .intro-bio { margin-left: 212px; }
 }
-
-/* 960 px and down (tablet + phone): the whole map as a strip on top, then photo-left row on white */
 @media (max-width: 960px) {
-  .hero {
-    background-image:
-      linear-gradient(180deg, rgba(255,255,255,0) 0, rgba(255,255,255,0) calc(27.5vw - 28px), #FFFFFF 27.5vw),
-      url("cover-banner.svg");
-    background-size: 100% 100%, 100% auto;
-    background-position: 0 0, center top;
-  }
-  .hero-inner {
-    min-height: 0;
-    grid-template-columns: 140px minmax(0, 1fr);
-    column-gap: 24px; row-gap: 20px;
-    align-items: end;
-    padding-top: calc(27.5vw + 24px); padding-bottom: 32px;
-  }
-  .hero-photo img { width: 140px; height: 175px; border-radius: 8px; box-shadow: 0 0 0 1px rgba(27,31,36,.08), 0 1px 6px rgba(27,31,36,.14); }
+  .hero { background-image: linear-gradient(rgba(255,255,255,.76), rgba(255,255,255,.82)), url("cover-banner.svg");
+          background-position: 0 0, 24% center; }
+  .hero-inner { min-height: 0; grid-template-columns: 150px minmax(0, 1fr); column-gap: 24px; row-gap: 22px;
+    align-items: center; padding-top: 36px; padding-bottom: 32px; }
+  .hero-photo img { width: 150px; height: 188px; border-width: 5px; }
   .hero-id { display: contents; }
   .hero .id-more { grid-column: 1 / -1; }
   .hero .intro-org { margin-bottom: 0; }
   .home-bio { padding: 28px 0 44px; }
   .home-bio .intro-bio { margin: 0; }
 }
-
-/* Phone: tighter strip zoomed on the satellite + inset half of the map */
 @media (max-width: 640px) {
-  .hero {
-    background-image:
-      linear-gradient(180deg, rgba(255,255,255,0) 0, rgba(255,255,255,0) 132px, #FFFFFF 156px),
-      url("cover-banner.svg");
-    background-size: 100% 100%, auto 156px;
-    background-position: 0 0, left -190px top 0;
-  }
-  .hero-inner { grid-template-columns: 104px minmax(0, 1fr); column-gap: 16px; row-gap: 18px; padding-top: 176px; padding-bottom: 28px; }
-  .hero-photo img { width: 104px; height: 130px; }
+  .hero-inner { grid-template-columns: 116px minmax(0, 1fr); column-gap: 16px; row-gap: 18px; padding-top: 28px; padding-bottom: 28px; }
+  .hero-photo img { width: 116px; height: 145px; border-width: 4px; }
   .hero h1 { font-size: 32px; margin-bottom: 4px; }
   .hero .intro-role { font-size: 17px; line-height: 1.35; }
   .hero .intro-org { font-size: 15.5px; line-height: 1.4; margin: 2px 0 0; }
