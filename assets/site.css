@@ -447,3 +447,6 @@ a:hover { color: var(--accent-600); }
 
 /* About text: full width of the page column (from under the photo to the right edge), justified */
 .home-bio .intro-bio { margin: 0; max-width: none; text-align: justify; -webkit-hyphens: manual; hyphens: manual; }
+
+/* Home buttons: CV and Research as matching outlined boxes of equal width */
+.hero .btn-row .btn { min-width: 108px; justify-content: center; text-align: center; }
