@@ -450,3 +450,6 @@ a:hover { color: var(--accent-600); }
 
 /* Home buttons: CV and Research as matching outlined boxes of equal width */
 .hero .btn-row .btn { min-width: 108px; justify-content: center; text-align: center; }
+
+/* Home: name and title in the site's deep blue (same as the figure and the active menu item) */
+.hero h1, .hero .intro-role { color: var(--accent); }
