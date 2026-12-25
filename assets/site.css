@@ -432,3 +432,15 @@ a:hover { color: var(--accent-600); }
             mask-image: linear-gradient(180deg, #000 0, #000 30px, transparent 52px, transparent calc(100% - 48px), #000 calc(100% - 28px), #000 100%);
   }
 }
+
+/* Satellite on the right side of the home hero, outside the name block (desktop only) */
+.hero::after { content: none; }
+@media (min-width: 1180px) {
+  .hero::after {
+    content: ''; position: absolute; z-index: 0; pointer-events: none;
+    top: 50%; transform: translateY(-58%);
+    left: calc(max(24px, 50% - 516px) + 220px + 48px + 540px + 70px);
+    right: 0; max-width: 300px; height: 230px;
+    background: url("hero-sat.svg") center / contain no-repeat; opacity: .75;
+  }
+}
